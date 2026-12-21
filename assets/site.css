@@ -2687,8 +2687,7 @@ footer {
   }
 }
 
-/* White hero band (header + intro) on the always-dark site. */
-.site-header,
+/* White hero band under the dark header, for contrast. */
 .intro {
   color-scheme: light;
   --paper: #fff;
@@ -2709,4 +2708,49 @@ footer {
   /* Paint the white edge to edge while the content keeps the page width. */
   box-shadow: 0 0 0 100vmax var(--paper);
   clip-path: inset(0 -100vmax);
+}
+
+/* Dark palette built around the hero's royal blue (#1c39bb) instead of slate grey. */
+:root {
+  --paper: #0a1033;
+  --ink: #eef1ff;
+  --sub: #b4bde3;
+  --blue: #9db0ff;
+  --onblue: #0a1033;
+  --edge: #26346e;
+  --dim: #111a4a;
+  --tint: #1a2766;
+  --field: #0d1540;
+  --track: #34458a;
+  --control: #8190c8;
+  --shadow: 0 2px 8px #02051a66;
+  --cta: #2f50e6;
+}
+.intro {
+  --cta: #1c39bb;
+}
+.cta {
+  background: var(--cta);
+  color: #fff;
+}
+.cta-quiet {
+  background: transparent;
+  color: var(--blue);
+}
+.cta:hover {
+  filter: brightness(1.12);
+}
+.nav-list [aria-current],
+.nav-list [aria-current]:hover {
+  background: var(--cta);
+  color: #fff;
+}
+.nav-list a:hover {
+  background: var(--dim);
+}
+.site-header {
+  border-bottom: 1px solid var(--edge);
+}
+.pro-copy .pro-perk {
+  border: 1px solid var(--edge);
 }
