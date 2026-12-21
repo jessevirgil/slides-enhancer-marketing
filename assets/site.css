@@ -2686,3 +2686,39 @@ footer {
     border: 2px solid Highlight;
   }
 }
+
+/* Hero demo on white: blue artwork on a white card instead of white on blue. */
+.quick-demo {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: 0 18px 40px -28px rgb(17 30 59 / 0.45);
+}
+#quick-frame,
+#quick-wand,
+#quick-upper-glint,
+#quick-lower-glint {
+  fill: var(--blue);
+}
+.quick-controls {
+  border-top-color: var(--edge);
+}
+.quick-controls .ico {
+  color: var(--blue);
+}
+#quick-radius {
+  --track-bg: linear-gradient(to right, #fbbc04 var(--fill), var(--track) var(--fill));
+}
+#quick-radius:focus-visible {
+  outline-color: var(--blue);
+}
+#quick-radius::-webkit-slider-thumb {
+  background: var(--blue);
+}
+#quick-radius::-moz-range-thumb {
+  background: var(--blue);
+}
+#quick-radius:active::-webkit-slider-thumb,
+#quick-radius:active::-moz-range-thumb {
+  outline-color: var(--blue);
+}
