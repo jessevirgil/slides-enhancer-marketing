@@ -2407,3 +2407,229 @@ footer a .ico {
     forced-color-adjust: none;
   }
 }
+
+/* ---- Marketing pass (Dec 2026): hero actions, Pro section, install button ---- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 26px;
+}
+.cta-big {
+  font-size: 18px;
+  padding: 15px 26px;
+}
+.cta-big .ico {
+  width: 19px;
+  height: 19px;
+}
+.try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--blue);
+  text-decoration: none;
+}
+.try-link:hover {
+  text-decoration: underline;
+}
+.try-link .ico {
+  width: 17px;
+  height: 17px;
+}
+.pitch .trust {
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.pitch .needs,
+.pitch .send-status {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.pitch .send-status:empty {
+  display: none;
+}
+.mobile-try,
+.send-link {
+  display: none;
+}
+.send-link {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+  background: none;
+  border: 1.5px solid var(--blue);
+  border-radius: 32px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+@media (min-width: 876px) {
+  .pitch h1 {
+    font-size: clamp(44px, 4.4vw, 62px);
+  }
+}
+/* Phones and tablets can't install Chrome extensions: lead with the demo there. */
+@media (hover: none) and (pointer: coarse) {
+  .pro-actions .store-link,
+  .hero-actions .store-link,
+  .hero-actions .try-link {
+    display: none;
+  }
+  .mobile-try {
+    display: inline-flex;
+  }
+  .send-link:not([hidden]) {
+    display: inline-flex;
+  }
+  .pitch .needs {
+    font-weight: 560;
+    color: var(--ink);
+  }
+}
+@media (max-width: 875px) {
+  .hero-actions {
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-actions > * {
+    width: min(100%, 340px);
+    justify-content: center;
+  }
+  .try-link {
+    width: auto;
+  }
+}
+/* One scrolling row of feature links on small screens instead of a wrapped grid. */
+@media (max-width: 660px) {
+  .nav-list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
+    scroll-padding-inline: 12px;
+  }
+  .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-list a {
+    flex: none;
+    padding-inline: 10px;
+  }
+}
+
+.pro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(48px, 5.25vw, 78px);
+  position: relative;
+  align-items: start;
+}
+.pro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: var(--inset);
+  height: 1px;
+  background: var(--edge);
+}
+.pro .eyebrow {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.pro h2 {
+  margin-top: 8px;
+}
+.pro-copy p {
+  margin-top: 14px;
+  color: var(--sub);
+  line-height: 1.55;
+}
+.pro-copy .lead {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 560;
+}
+.pro-copy b {
+  color: var(--ink);
+}
+.pro-copy .pro-perk {
+  background: var(--tint);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.pro-side {
+  background: var(--dim);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: clamp(20px, 2.2vw, 30px);
+}
+.pro-side h3 {
+  font-size: 17px;
+}
+.pro-side ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--sub);
+  line-height: 1.75;
+}
+.pro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.cta-quiet {
+  background: transparent;
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.pro-side .fine {
+  margin-top: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.install-head p {
+  margin-top: 8px;
+  color: var(--sub);
+}
+.install-head .cta {
+  margin-top: 18px;
+}
+footer .legal {
+  flex-basis: 100%;
+  order: 9;
+  font-size: 13px;
+  color: var(--sub);
+  max-width: none;
+}
+footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 875px) {
+  .pro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 42px;
+  }
+}
+@media (forced-colors: active) {
+  .cta-quiet,
+  .send-link {
+    border: 1px solid ButtonText;
+  }
+}
