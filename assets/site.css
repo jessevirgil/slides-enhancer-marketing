@@ -2687,8 +2687,9 @@ footer {
   }
 }
 
-/* White hero band under the dark header, for contrast. */
-.intro {
+/* White bands (hero, Pro) on the always-dark site, for contrast. */
+.intro,
+.pro {
   color-scheme: light;
   --paper: #fff;
   --ink: #111e3b;
@@ -2703,7 +2704,8 @@ footer {
   --control: #6c8195;
   color: var(--ink);
 }
-.intro {
+.intro,
+.pro {
   background: var(--paper);
   /* Paint the white edge to edge while the content keeps the page width. */
   box-shadow: 0 0 0 100vmax var(--paper);
@@ -2726,8 +2728,13 @@ footer {
   --shadow: 0 2px 8px #02051a66;
   --cta: #2f50e6;
 }
-.intro {
+.intro,
+.pro {
   --cta: #1c39bb;
+}
+.pro::before,
+.pro + .installation::before {
+  display: none;
 }
 .cta {
   background: var(--cta);
