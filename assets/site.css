@@ -2633,3 +2633,56 @@ footer {
     border: 1px solid ButtonText;
   }
 }
+
+/* Feature bar: a tinted band with pill links so it reads apart from the page. */
+#tools {
+  background: var(--tint);
+  border-block: none;
+  box-shadow: 0 6px 14px -10px rgb(17 30 59 / 0.35);
+}
+.nav-list {
+  padding-block: 8px;
+}
+.nav-list a {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+.nav-list a:hover {
+  background: var(--paper);
+  color: var(--blue);
+}
+.nav-list [aria-current] {
+  background: var(--blue);
+  color: var(--onblue);
+}
+.nav-list [aria-current]:hover {
+  background: var(--blue);
+  color: var(--onblue);
+}
+.nav-list [aria-current]::after {
+  display: none;
+}
+@media (max-width: 875px) {
+  .nav-list a {
+    min-height: 52px;
+    border-radius: 14px;
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 660px) {
+  .nav-list {
+    padding-block: 7px;
+  }
+  .nav-list a {
+    min-height: 36px;
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+}
+@media (forced-colors: active) {
+  .nav-list [aria-current] {
+    border: 2px solid Highlight;
+  }
+}
