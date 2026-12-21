@@ -2761,3 +2761,23 @@ footer {
 .pro-copy .pro-perk {
   border: 1px solid var(--edge);
 }
+.install-head .install-help {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.install-head .install-help a {
+  color: var(--blue);
+  font-weight: 550;
+}
+footer {
+  column-gap: 28px;
+  row-gap: 14px;
+}
+footer > p:first-child {
+  flex-basis: 100%;
+  max-width: none;
+  margin-right: 0;
+}
+footer .support {
+  margin-right: auto;
+}
