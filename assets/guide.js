@@ -980,6 +980,45 @@
     });
   }
 
+  // Carry the visit's utm_* tags onto store links so the Chrome Web Store
+  // dashboard shows installs per channel. Untagged visits count as "site".
+  function setupStoreLinks() {
+    const incoming = new URLSearchParams(location.search);
+    const tags = new URLSearchParams();
+    for (const [key, value] of incoming) if (/^utm_[a-z]+$/.test(key) && value) tags.set(key, value.slice(0, 80));
+    if (!tags.has('utm_source')) tags.set('utm_source', 'site');
+    for (const a of all('a.store-link')) {
+      const url = new URL(a.href);
+      for (const [key, value] of tags) url.searchParams.set(key, value);
+      a.href = url.href;
+    }
+  }
+  // Phones can't install extensions, so offer to send the page to a computer.
+  function setupSendLink() {
+    const button = $('send-link'),
+      status = $('send-status');
+    if (!button || !matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+    const url = 'https://slidesenhancer.com/';
+    if (!navigator.share && !(navigator.clipboard && navigator.clipboard.writeText)) return;
+    if (!navigator.share) button.textContent = 'Copy link for your computer';
+    button.hidden = false;
+    button.onclick = async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'Slides Enhancer', text: 'Install on my computer:', url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Link copied. Open it in Chrome on your computer.';
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        status.textContent = 'Open slidesenhancer.com in Chrome on your computer.';
+      }
+    };
+  }
+
+  setupStoreLinks();
+  setupSendLink();
   setupQuickPreview();
   setupScreens();
   setupCanvas();

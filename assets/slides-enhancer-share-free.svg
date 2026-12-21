@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Slides Enhancer</title>
+  <desc id="desc">Free rounded corners for Google Slides. A magic wand rounds the corners of a mountain picture.</desc>
+  <rect width="1200" height="630" fill="#1c39bb"/>
+  <g fill="#fafcff" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="600" y="123" font-size="86" font-weight="700" letter-spacing="-3">Slides Enhancer</text>
+    <text x="600" y="189" font-size="42" font-weight="500" letter-spacing="-0.8">Free rounded corners for Google Slides</text>
+  </g>
+  <g transform="translate(54 205) scale(.80)">
+    <!-- The inner and outer corners share a center for a level, even rim. -->
+    <rect id="frame" x="462" y="100" width="818" height="360" rx="44" fill="#fafcff"/>
+    <defs>
+      <clipPath id="picture">
+        <rect x="488" y="126" width="766" height="308" rx="18"/>
+      </clipPath>
+    </defs>
+    <g id="landscape" clip-path="url(#picture)">
+      <rect id="sky" x="488" y="126" width="766" height="308" fill="#00c9f4"/>
+      <circle id="sun" cx="1050" cy="204" r="62" fill="#fbbc04"/>
+      <path id="peak" fill="#2876bc" d="M482 380 742 188 1000 339V442H482Z"/>
+      <path id="ridge" fill="#005194" d="M666 409 1110 287 1260 342V442H666Z"/>
+      <path id="foothill" fill="#052f5f" d="M482 400 579 330 1260 416V442H482Z"/>
+    </g>
+
+    <g id="wand" fill="#fafcff" transform="translate(100 426) rotate(-39) scale(2.45)">
+      <path id="shaft" d="M10-15.5H131Q132-15.5 132-14.5V14.5Q132 15.5 131 15.5H10Q0 15.5 0 5.5V-5.5Q0-15.5 10-15.5Z"/>
+      <path id="cap" d="M140-15.5H160Q170-15.5 170-5.5V5.5Q170 15.5 160 15.5H140Z"/>
+    </g>
+    <path id="upper-glint" fill="#fafcff" transform="translate(246 130) scale(6)" d="M0-7C1.5-2 2-1.5 7 0C2 1.5 1.5 2 0 7C-1.5 2-2 1.5-7 0C-2-1.5-1.5-2 0-7Z"/>
+    <path id="lower-glint" fill="#fafcff" transform="translate(373 354) scale(4.75)" d="M0-8C1.6-2.5 2.5-1.6 8 0C2.5 1.6 1.6 2.5 0 8C-1.6 2.5-2.5 1.6-8 0C-2.5-1.6-1.6-2.5 0-8Z"/>
+    <path id="sparkle" fill="#fbbc04" transform="translate(475 120) scale(7.5)" d="M0-10C1.8-3 3-1.8 10 0C3 1.8 1.8 3 0 10C-1.8 3-3 1.8-10 0C-3-1.8-1.8-3 0-10Z"/>
+  </g>
+</svg>

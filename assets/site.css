@@ -16,7 +16,7 @@
   --nav-h: 62px;
   --header-h: 80px;
 }
-@media (prefers-color-scheme: dark) {
+@media all { /* Always dark (was: prefers-color-scheme: dark) */
   :root {
     color-scheme: dark;
     --paper: #131c27;
@@ -1621,7 +1621,7 @@ footer a .ico {
   width: 15px;
   height: 15px;
 }
-@media (prefers-color-scheme: dark) {
+@media all { /* Always dark (was: prefers-color-scheme: dark) */
   .dl-primary {
     color: var(--blue);
     border-color: #415d7b;
@@ -2406,4 +2406,393 @@ footer a .ico {
   .photo i {
     forced-color-adjust: none;
   }
+}
+
+/* ---- Marketing pass (Dec 2026): hero actions, Pro section, install button ---- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 26px;
+}
+.cta-big {
+  font-size: 18px;
+  padding: 15px 26px;
+}
+.cta-big .ico {
+  width: 19px;
+  height: 19px;
+}
+.try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--blue);
+  text-decoration: none;
+}
+.try-link:hover {
+  text-decoration: underline;
+}
+.try-link .ico {
+  width: 17px;
+  height: 17px;
+}
+.pitch .trust {
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.pitch .needs,
+.pitch .send-status {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.pitch .send-status:empty {
+  display: none;
+}
+.mobile-try,
+.send-link {
+  display: none;
+}
+.send-link {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+  background: none;
+  border: 1.5px solid var(--blue);
+  border-radius: 32px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+@media (min-width: 876px) {
+  .pitch h1 {
+    font-size: clamp(44px, 4.4vw, 62px);
+  }
+}
+/* Phones and tablets can't install Chrome extensions: lead with the demo there. */
+@media (hover: none) and (pointer: coarse) {
+  .pro-actions .store-link,
+  .hero-actions .store-link,
+  .hero-actions .try-link {
+    display: none;
+  }
+  .mobile-try {
+    display: inline-flex;
+  }
+  .send-link:not([hidden]) {
+    display: inline-flex;
+  }
+  .pitch .needs {
+    font-weight: 560;
+    color: var(--ink);
+  }
+}
+@media (max-width: 875px) {
+  .hero-actions {
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-actions > * {
+    width: min(100%, 340px);
+    justify-content: center;
+  }
+  .try-link {
+    width: auto;
+  }
+}
+/* One scrolling row of feature links on small screens instead of a wrapped grid. */
+@media (max-width: 660px) {
+  .nav-list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
+    scroll-padding-inline: 12px;
+  }
+  .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-list a {
+    flex: none;
+    padding-inline: 10px;
+  }
+}
+
+.pro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(48px, 5.25vw, 78px);
+  position: relative;
+  align-items: start;
+}
+.pro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: var(--inset);
+  height: 1px;
+  background: var(--edge);
+}
+.pro .eyebrow {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.pro h2 {
+  margin-top: 8px;
+}
+.pro-copy p {
+  margin-top: 14px;
+  color: var(--sub);
+  line-height: 1.55;
+}
+.pro-copy .lead {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 560;
+}
+.pro-copy b {
+  color: var(--ink);
+}
+.pro-copy .pro-perk {
+  background: var(--tint);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.pro-side {
+  background: var(--dim);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: clamp(20px, 2.2vw, 30px);
+}
+.pro-side h3 {
+  font-size: 17px;
+}
+.pro-side ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--sub);
+  line-height: 1.75;
+}
+.pro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.cta-quiet {
+  background: transparent;
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.pro-side .fine {
+  margin-top: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.install-head p {
+  margin-top: 8px;
+  color: var(--sub);
+}
+.install-head .cta {
+  margin-top: 18px;
+}
+footer .legal {
+  flex-basis: 100%;
+  order: 9;
+  font-size: 13px;
+  color: var(--sub);
+  max-width: none;
+}
+footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 875px) {
+  .pro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 42px;
+  }
+}
+@media (forced-colors: active) {
+  .cta-quiet,
+  .send-link {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Feature bar: a tinted band with pill links so it reads apart from the page. */
+#tools {
+  background: var(--tint);
+  border-block: none;
+  box-shadow: 0 6px 14px -10px rgb(17 30 59 / 0.35);
+}
+.nav-list {
+  padding-block: 8px;
+}
+.nav-list a {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+.nav-list a:hover {
+  background: var(--paper);
+  color: var(--blue);
+}
+.nav-list [aria-current] {
+  background: var(--blue);
+  color: var(--onblue);
+}
+.nav-list [aria-current]:hover {
+  background: var(--blue);
+  color: var(--onblue);
+}
+.nav-list [aria-current]::after {
+  display: none;
+}
+@media (max-width: 875px) {
+  .nav-list a {
+    min-height: 52px;
+    border-radius: 14px;
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 660px) {
+  .nav-list {
+    padding-block: 7px;
+  }
+  .nav-list a {
+    min-height: 36px;
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+}
+@media (forced-colors: active) {
+  .nav-list [aria-current] {
+    border: 2px solid Highlight;
+  }
+}
+
+/* White bands (hero, Pro) on the always-dark site, for contrast. */
+.intro,
+.pro {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #111e3b;
+  --sub: #475972;
+  --blue: #1c39bb;
+  --onblue: #fff;
+  --edge: #d8dfeb;
+  --tint: #e9edff;
+  --dim: #f4f7fd;
+  --field: #fff;
+  --track: #cad9e8;
+  --control: #6c8195;
+  color: var(--ink);
+}
+.intro,
+.pro {
+  background: var(--paper);
+  /* Paint the white edge to edge while the content keeps the page width. */
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Dark palette built around the hero's royal blue (#1c39bb) instead of slate grey. */
+:root {
+  --paper: #0a1033;
+  --ink: #eef1ff;
+  --sub: #b4bde3;
+  --blue: #9db0ff;
+  --onblue: #0a1033;
+  --edge: #26346e;
+  --dim: #111a4a;
+  --tint: #1a2766;
+  --field: #0d1540;
+  --track: #34458a;
+  --control: #8190c8;
+  --shadow: 0 2px 8px #02051a66;
+  --cta: #2f50e6;
+}
+.intro,
+.pro {
+  --cta: #1c39bb;
+}
+.pro::before,
+.pro + .installation::before {
+  display: none;
+}
+.cta {
+  background: var(--cta);
+  color: #fff;
+}
+.cta-quiet {
+  background: transparent;
+  color: var(--blue);
+}
+.cta:hover {
+  filter: brightness(1.12);
+}
+.nav-list [aria-current],
+.nav-list [aria-current]:hover {
+  background: var(--cta);
+  color: #fff;
+}
+.nav-list a:hover {
+  background: var(--dim);
+}
+.site-header {
+  border-bottom: 1px solid var(--edge);
+}
+.pro-copy .pro-perk {
+  border: 1px solid var(--edge);
+}
+.install-head .install-help {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.install-head .install-help a {
+  color: var(--blue);
+  font-weight: 550;
+}
+footer {
+  column-gap: 28px;
+  row-gap: 14px;
+}
+footer > p:first-child {
+  flex-basis: 100%;
+  max-width: none;
+  margin-right: 0;
+}
+footer .support {
+  margin-right: auto;
+}
+
+/* Hero "(and more)": smaller and quieter so "Rounded corners" stays the hook */
+.pitch h1 .and-more {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sub);
+  white-space: nowrap;
+  vertical-align: 0.35em;
+}
+
+/* Trust lines now sit between the subhead and the buttons */
+.pitch .trust {
+  margin-top: 16px;
 }
